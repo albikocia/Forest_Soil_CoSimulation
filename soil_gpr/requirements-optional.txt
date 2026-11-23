@@ -1,0 +1,3 @@
+# Install separately, only if using the respective feature:
+# gprMax==4.0.1  (actual FDTD solver: verify compatible Python environment)
+# torch          (optional educational surrogate)

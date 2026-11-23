@@ -1,0 +1,2 @@
+data: '{"zone_id": "east_clayey", "day": 14, "robot_position_m": {"x": 2.0119999572376512, "y": -5.7300573319055855e-08, "z": 0.0}, "position_frame": "scout/odom", "zone_x_min_m": 2.0, "zone_x_max_m": null, "upper_moisture": 0.2913333333333333, "lower_moisture": 0.3199999999999999, "sample_count": 1559, "trace_file": "east_clayey_day_014.csv", "signal": "gprMax FDTD receiver Ey (precomputed)", "time_unit": "ns", "spatial_model": "synthetic x-zones in odometry frame; no y dependence", "warning": "Not a measured sensor reading; GPR model is a local soil simulation"}'
+---

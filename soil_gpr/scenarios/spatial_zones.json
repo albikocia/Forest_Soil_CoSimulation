@@ -1,0 +1,42 @@
+{
+  "description": "Synthetic illustrative soil regions in the Scout robot's odometry x-coordinate; not a map of measured forest soil",
+  "coordinate_frame": "scout/odom",
+  "units": "metres",
+  "boundaries": "Each region contains x_min_m <= x < x_max_m; null means unbounded. y is not yet used.",
+  "zones": [
+    {
+      "id": "west_sandy",
+      "x_min_m": null,
+      "x_max_m": -2.0,
+      "topsoil_changes": {
+        "sand": 0.70,
+        "clay": 0.10,
+        "bulk_density_g_cm3": 1.25,
+        "moisture": 0.14,
+        "field_capacity": 0.25,
+        "wilting_point": 0.08,
+        "saturated_conductivity_mm_day": 60.0
+      }
+    },
+    {
+      "id": "center_reference",
+      "x_min_m": -2.0,
+      "x_max_m": 2.0,
+      "topsoil_changes": {}
+    },
+    {
+      "id": "east_clayey",
+      "x_min_m": 2.0,
+      "x_max_m": null,
+      "topsoil_changes": {
+        "sand": 0.30,
+        "clay": 0.35,
+        "bulk_density_g_cm3": 1.45,
+        "moisture": 0.22,
+        "field_capacity": 0.32,
+        "wilting_point": 0.14,
+        "saturated_conductivity_mm_day": 25.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+parameter,reference_value,lower_case_value,upper_case_value,units,relative_step_each_side_percent,local_dimensionless_sensitivity,definition
+Moisture,0.2,0.18,0.22,fraction,9.999999999999995,0.6228115168274819,(p0 / RMS(E0)) * RMS((E_high - E_low)/(p_high - p_low))
+Sand,0.5,0.4,0.6,fraction,19.999999999999996,0.27891421250265386,(p0 / RMS(E0)) * RMS((E_high - E_low)/(p_high - p_low))
+Clay,0.2,0.15,0.25,fraction,24.999999999999993,0.044181980590293234,(p0 / RMS(E0)) * RMS((E_high - E_low)/(p_high - p_low))
+Bulk density,1.35,1.25,1.45,g/cm3,7.407407407407397,0.17221788807685956,(p0 / RMS(E0)) * RMS((E_high - E_low)/(p_high - p_low))

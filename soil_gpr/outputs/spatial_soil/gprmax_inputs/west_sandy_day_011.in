@@ -1,0 +1,11 @@
+#title: Synthetic west_sandy soil, day 011
+#domain: 0.15 0.15 0.12
+#dx_dy_dz: 0.002 0.002 0.002
+#time_window: 6e-9
+#waveform: ricker 1 1e9 gpr_pulse
+#hertzian_dipole: y 0.045 0.075 0.085 gpr_pulse
+#rx: 0.105 0.075 0.085
+#soil_peplinski: 0.7000 0.1000 1.250 2.650 0.1683 0.1783 upper_soil
+#soil_peplinski: 0.3500 0.3000 1.500 2.650 0.3150 0.3250 lower_soil
+#fractal_box: 0 0 0 0.15 0.15 0.034 1.5 1 1 1 12 lower_soil lower_box 42
+#fractal_box: 0 0 0.034 0.15 0.15 0.070 1.5 1 1 1 12 upper_soil upper_box 43
