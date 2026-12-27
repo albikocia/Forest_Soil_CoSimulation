@@ -1,0 +1,21 @@
+{
+  "dx": 0.004761904761904762,
+  "domain": [
+    14.900000000000002,
+    1.45
+  ],
+  "cells": 951216,
+  "time_window": 3.928827592469865e-08,
+  "n_traces": 141,
+  "eps_max": 20.0,
+  "n_soil_materials": 248,
+  "n_roots": 22,
+  "window": 2.0,
+  "trace_cells_mean": 290947.40425531915,
+  "scenario": "baseline",
+  "date": "2026-11-28",
+  "runtime_s": 1046.2808501,
+  "traces_run": 141,
+  "solver": "cpu",
+  "jobs": 4
+}

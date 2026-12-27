@@ -1,31 +1,14 @@
+# downloaded by setup/install.cmd
+external/
 # Python
 __pycache__/
 *.pyc
-.pytest_cache/
-.venv/
-venv/
-.idea/
-
-# Local configuration and credentials
-.env
-.env.*
-*.pem
-*.key
-*.p12
-*.pfx
-
-# ROS 2 and Gazebo generated files
-gazebo/build/
-gazebo/install/
-gazebo/log/
-gazebo/logs/
-
-# Temporary files and backups
-*.bak
-*.before_uid_fix
-*.tmp
-*.swp
-
-# OS files
-.DS_Store
-Thumbs.db
+# large intermediate gprMax files (re-created by run_pipeline.cmd)
+work/gprmax/*/traces/
+work/sphy_baseline/
+work/sphy_traffic/
+work/benchmark/case.*
+*.out
+*.h5
+_linux_mirror/
+setup/install_log.txt

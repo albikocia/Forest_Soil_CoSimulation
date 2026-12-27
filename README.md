@@ -1,97 +1,102 @@
-# Forest Soil Co-Simulation
+# forest_gpr — GPR simulation of the soil below the Lehrforst
 
-TU Wien - Robot Vision Project
+TU Wien ACIN Robot Vision project 6, "Forest Soil co-simulation".
 
-## Project Goal
+The pipeline turns the above-ground simulation (Gazebo Lehrforst world: terrain, tree inventory,
+robot route), soil measurements and weather into a daily, spatial soil water balance with **SPHY**.
+From that it builds **gprMax** models of the soil along a GPR line for chosen survey dates, with
+and without compaction by the robot. It also measures how gprMax's runtime depends on the soil
+description.
 
-Simulate ground-penetrating radar (GPR) responses beneath
-a forest based on soil type, compaction, water balance,
-and an above-ground Gazebo simulation.
+Design decisions, assumptions and the path from field measurements to the model are explained in
+**[docs/DESIGN.md](docs/DESIGN.md)**.
 
-## Implemented Work
+## Results at a glance
 
-### Soil and Water-Balance Model
+All figures are produced by the pipeline and are included in `work/` (run on a Windows laptop;
+a Linux cloud run gave bit-for-bit identical B-scans). Soil pits, weather, robot route and GPR line
+are synthetic placeholders until site measurements are available, so the numbers demonstrate the
+chain rather than predict the Lehrforst. Details: [docs/DESIGN.md](docs/DESIGN.md), sections 6 and 7.
 
-- Developed a two-layer Python soil model.
-- Considered soil composition, bulk density, porosity,
-  and volumetric soil moisture.
-- Simulated rainfall, infiltration, evapotranspiration,
-  runoff, and drainage.
-- Generated a 14-day soil moisture evolution scenario.
+**Six gprMax B-scans** (no robot / with robot wheel tracks × three survey dates, 141 traces each, every
+trace a full gprMax run):
 
-### GPR Simulation Using gprMax
+![B-scans](work/fig_bscans.png)
 
-- Generated gprMax FDTD simulations for different soil conditions.
-- Investigated moisture, soil composition, and bulk density.
-- Generated comparison graphs and numerical metrics.
-- Completed 42 precomputed regional/day GPR simulations
-  covering three soil regions over 14 days.
+* **Water balance:** wetter soil slows the wave, so the reflection of the horizon at ≈ 0.55 m arrives
+  later: 17.75 ns on the driest date → 18.39 ns on the wettest.
+* **Compaction:** under the wheel tracks (≈ 6.0–6.7 m) the denser, wetter soil delays that reflection
+  by 427–454 ps; elsewhere the two scenarios are identical.
+* **Roots:** diffraction hyperbolas at 5.5–7.7 m.
 
-### Gazebo and ROS 2 Integration
+![Effects](work/fig_bscan_effects.png)
 
-- Used a Gazebo forest environment with a Scout robot.
-- Connected robot position information to the soil model
-  through ROS 2.
-- Selected corresponding precomputed GPR waveforms based
-  on the robot position and simulated soil day.
-- Tested a Gazebo-clock-driven synthetic weather workflow.
+**gprMax runtime vs soil complexity:** the soil *description* (layers, lateral blocks, roots,
+dispersive soil model) does not change the run time; water content, depth, frequency and 3-D do,
+because they change the number of cells × time steps. Limiting each trace's model to ±2 m around the
+antenna cut one B-scan from ≈ 70 min to ≈ 18 min.
 
-## Validation
+![Benchmark](work/fig_benchmark.png)
 
-- Five Python unit tests passed.
-- Completed soil moisture and water-balance experiments.
-- Generated gprMax sensitivity graphs.
-- Verified GPR waveform selection with 1,559 FDTD
-  receiver samples per waveform.
-- Successfully tested the integrated weather-soil-GPR
-  workflow for three simulated days.
+Inputs: [site](work/fig_site.png) · [SPHY water balance](work/fig_sphy.png) ·
+[gprMax model of the line](work/fig_model_traffic_2026-11-28.png) ·
+summary: [docs/Forest_GPR_project_summary.pdf](docs/Forest_GPR_project_summary.pdf)
 
-## Repository Structure
+## Setup (Windows)
 
-- soil_gpr/ - Soil model, gprMax code, scenarios,
-  simulation outputs, graphs, and tests.
-- gazebo/ - Gazebo forest, Scout robot, ROS 2 integration,
-  Docker configuration, and scripts.
+Double-click `setup\install.cmd`. It installs everything into your user folder:
+* micromamba;
+* the environment `forestgpr` (PCRaster, GDAL, NumPy, SciPy, pandas, matplotlib, h5py, netCDF4, pyproj);
+* gprMax 4;
+* SPHY 3.1.1 into `external\SPHY-master`.
 
-## Testing
+## Run
 
-Run the soil-model tests from the repository root:
+```
+run_pipeline.cmd          (or: run_pipeline.cmd quick  -> only 5 traces per B-scan)
+run_benchmark.cmd         gprMax runtime study
+```
 
-    cd soil_gpr
-    python3 -m unittest discover -s tests -v
+or step by step in the environment (`micromamba run -n forestgpr python <script>`):
 
-## Gazebo Demonstration
+| Step | Script | Output in `work/` |
+|---|---|---|
+| 1 | `01_prepare_site.py` – terrain, canopy, soil maps, wheel tracks | `site.npz`, `fig_site.png` |
+| 2 | `02_run_sphy.py` – SPHY for `baseline` and `traffic` | `sphy_*.npz`, `fig_sphy.png` |
+| 3 | `03_build_gprmax.py` – soil columns along the line → gprMax input (one small model per trace) | `gprmax/<scenario>_<date>/traces/t*.in`, `fig_model_*.png` |
+| 4 | `04_run_gprmax.py [--jobs N] [--gpu] [--max-traces N]` – gprMax B-scans | `gprmax/*/bscan.npz`, `fig_bscans.png`, `fig_bscan_effects.png` |
+| 5 | `05_benchmark_gprmax.py` – runtime vs soil complexity | `benchmark/results.csv`, `fig_benchmark.png` |
 
-In the configured ROS 2 Jazzy, Gazebo Harmonic,
-and Docker environment:
+All settings are in `config.yaml`.
 
-    cd gazebo
-    bash scripts/start_forest_soil_demo.sh
+Cost (gprMax 4.0.2): the full pipeline took 1 h 49 min on a laptop with `--jobs 4` (each B-scan ≈ 18 min);
+`run_pipeline.cmd quick` takes ≈ 5 min. See DESIGN.md section 6 for the results and section 7 for what drives gprMax's runtime.
 
-The automated demonstration worked in the original
-development environment. Reproduction from a fresh
-clone has not yet been independently verified.
+## Layout
 
-## Limitations
+```
+config.yaml            all parameters
+data/lehrforst/        terrain mesh + tree inventory from the Gazebo world (real Lehrforst data)
+data/*.csv             soil pits, weather, robot route, GPR line (synthetic placeholders, same format as real data)
+forestgpr/site.py      Gazebo world -> DEM, slope, canopy cover, land use, wheel tracks
+forestgpr/soil.py      soil pits -> SPHY soil maps; SPHY layer water -> horizon water contents
+forestgpr/sphy_io.py   SPHY inputs/config/run/outputs
+forestgpr/gpr.py       soil columns -> gprMax input; run gprMax; read B-scans
+0*_*.py                the five pipeline steps
+ros2/                  ROS2 node that records the robot path from Gazebo odometry
+tools/                 generator of the placeholder data
+setup/                 Windows installer
+```
 
-Weather data are synthetic and synchronized with Gazebo
-simulation time.
+## Data sources and licences
 
-GPR waveforms are precomputed with gprMax and selected
-during simulation rather than recalculated continuously.
+* Lehrforst terrain mesh and tree positions: from the Gazebo package
+  [hcai-lab-vienna/ros_gz_sim](https://github.com/hcai-lab-vienna/ros_gz_sim) (Apache-2.0).
+* SPHY: FutureWater, GPL-3.0, <https://sphymodel.com>.
+* gprMax: Warren, Giannopoulos & Giannakis, GPL-3.0, <https://gprmax.org>.
 
-The results have not been validated against real
-forest measurements.
+## References
 
-## Attribution
-
-The Gazebo environment builds upon existing ROS 2 and
-Gazebo work from HCAI Lab Vienna:
-
-https://github.com/hcai-lab-vienna/ros_gz_sim
-
-The original license and documentation are preserved in
-gazebo/ros_gz_lehrforst_sim/.
-
-The soil, water-balance, and GPR co-simulation components
-were developed as part of this project.
+Terink et al. (2015) SPHY v2.0, *Geosci. Model Dev.* 8, 2009–2034 · Saxton & Rawls (2006) *Soil Sci.
+Soc. Am. J.* 70, 1569–1578 · Peplinski, Ulaby & Dobson (1995) *IEEE TGRS* 33, 803–807 · Warren,
+Giannopoulos & Giannakis (2016) gprMax, *Comput. Phys. Commun.* 209, 163–170.

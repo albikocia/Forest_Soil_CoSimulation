@@ -1,0 +1,53 @@
+# forest_gpr configuration (all coordinates in the Gazebo world frame of ros_gz_lehrforst_sim, metres)
+
+site:
+  terrain_mesh: data/lehrforst/lehrforst_ground_plane.dae   # Gazebo ground mesh (from LiDAR terrain)
+  trees: data/lehrforst/tree_positions.csv                  # tree inventory used by Gazebo (x, y, z, bhd [cm])
+  world_offset_x: 42.0          # Lehrforst model pose in the world (model rotated 180 deg about y)
+  extent: [-30, 40, -25, 25]    # xmin, xmax, ymin, ymax of the modelled area
+  cell_size: 1.0                # SPHY grid resolution [m]
+  latitude: 47.7                # for SPHY's Hargreaves reference evapotranspiration
+
+vegetation:
+  crown_radius: [0.5, 10.0]     # crown radius = a + b * dbh[m]  (linear crown-width allometry)
+  cover_closed: 0.8             # canopy cover >= this -> land-use 1 (closed canopy)
+  cover_open: 0.4               # canopy cover >= this -> land-use 2 (open canopy), else 3 (gap)
+  kc: {1: 1.05, 2: 0.95, 3: 0.85}   # crop coefficient per land-use class for SPHY
+
+soil:
+  samples: data/soil_samples.csv
+  root_depth_mm: 300            # SPHY root zone thickness
+  sub_depth_mm: 1200            # SPHY subzone thickness
+  idw_power: 2
+
+traffic:                        # compaction by the robot (AgileX Scout, ~60 kg)
+  route: data/robot_route.csv
+  track_width: 0.58             # distance between left and right wheel centres [m]
+  wheel_width: 0.17             # [m]
+  passes: 10
+  density_increase_per_pass: 0.01   # relative bulk-density increase per pass (to calibrate with cores)
+  max_density_increase: 0.10
+
+weather:
+  daily: data/weather_daily.csv # date, prec_mm, tavg_c, tmin_c, tmax_c
+
+sphy:
+  dir: external/SPHY-master     # unmodified SPHY 3.1.1 source (downloaded by setup/install.cmd)
+
+gpr:
+  line: data/gpr_line.csv
+  survey_dates: ["2026-09-20", "2026-10-25", "2026-11-28"]
+  frequency: 5.0e+8
+  antenna_height: 0.05
+  offset: 0.10
+  trace_spacing: 0.10
+  depth: 1.2
+  air: 0.25
+  margin: 0.4
+  column_width: 0.25
+  material_model: peplinski     # peplinski (dispersive, gprMax built-in) | static
+  window: 2.0                   # m: each trace is its own small model with the soil within +-2 m of the
+                                #    antenna (see docs/DESIGN.md section 5); null = one model of the whole line
+  roots: true
+
+work_dir: work

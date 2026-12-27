@@ -1,0 +1,33 @@
+forest_gpr pipeline Wed 12/09/2026 11:12:37.84
+[11:12:37.84] === 01_prepare_site.py
+grid 50 x 70 cells of 1.0 m; 416 trees; mean canopy cover 0.94; land use counts [3257   44  199]; wheel-track density increase 10%
+written C:\Users\Xhuljano\PycharmProjects\forest_gpr\work\site.npz C:\Users\Xhuljano\PycharmProjects\forest_gpr\work\fig_site.png
+[11:12:42.02] === 02_run_sphy.py
+[baseline] running SPHY ...
+[baseline] mean root-zone water content: first day 0.276, last day 0.285
+[traffic] running SPHY ...
+[traffic] mean root-zone water content: first day 0.276, last day 0.285
+written C:\Users\Xhuljano\PycharmProjects\forest_gpr\work\fig_sphy.png
+
+[11:13:04.49] === 03_build_gprmax.py
+62 soil columns along a 14.1 m line, 0.35 m of it in wheel tracks, 22 coarse roots
+baseline 2026-09-20: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 39 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+baseline 2026-10-25: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 39 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+baseline 2026-11-28: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 39 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+traffic 2026-09-20: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 40 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+traffic 2026-10-25: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 40 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+traffic 2026-11-28: 141 traces, dx=4.76 mm, 0.95 M cells (whole line), time window 40 ns, 248 soil blocks; per-trace models +-2.0 m: 0.29 M cells
+baseline_2026-09-20: gprMax, 141 traces (one model per trace) ...
+   1083 s (7.7 s per trace)
+baseline_2026-10-25: gprMax, 141 traces (one model per trace) ...
+   1074 s (7.6 s per trace)
+baseline_2026-11-28: gprMax, 141 traces (one model per trace) ...
+   1046 s (7.4 s per trace)
+traffic_2026-09-20: gprMax, 141 traces (one model per trace) ...
+   1082 s (7.7 s per trace)
+traffic_2026-10-25: gprMax, 141 traces (one model per trace) ...
+   1083 s (7.7 s per trace)
+traffic_2026-11-28: gprMax, 141 traces (one model per trace) ...
+   1088 s (7.7 s per trace)
+written C:\Users\Xhuljano\PycharmProjects\forest_gpr\work\fig_bscans.png C:\Users\Xhuljano\PycharmProjects\forest_gpr\work\fig_bscan_effects.png
+[13:01:16.62] finished

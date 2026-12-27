@@ -1,8 +1,0 @@
-{
-  "scenario": "scenarios\\example_forest.json",
-  "days": 14,
-  "initial_storage_mm": 110.99999999999999,
-  "final_storage_mm": 152.7,
-  "gprmax_executed_days": 14,
-  "note": "CSV preview traces use idealized Fresnel pulses, not gprMax FDTD. gprMax .in models use its documented Peplinski soil mixing model."
-}

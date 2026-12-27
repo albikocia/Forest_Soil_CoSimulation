@@ -1,0 +1,6 @@
+# Installed by setup/install.cmd into the conda environment "forestgpr" (conda-forge):
+#   python=3.12 pcraster gdal numpy scipy pandas matplotlib h5py netcdf4 pyproj pyyaml
+# plus gprMax from PyPI:
+#   pip install gprMax
+# (netCDF4 and pyproj are imported by SPHY itself even when no NetCDF input is used)
+# SPHY 3.1.1 is used unmodified from https://github.com/FutureWater/SPHY (external/SPHY-master).
